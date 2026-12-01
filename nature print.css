@@ -1,0 +1,55 @@
+css
+/* print.css */
+
+/* Hide everything except the header text and #center */
+nav,
+#nav,
+#left,
+#right,
+#sidebar,
+aside,
+footer,
+#footer,
+#wrapper > *:not(header):not(#center) {
+  display: none;
+}
+
+/* Hide all images (header logo, cactus.jpg, plstumb.jpg, etc.) */
+img {
+  display: none;
+}
+
+/* Remove the background image (showybg.jpg) and force white/black */
+* {
+  background: #fff !important;
+  background-image: none !important;
+  color: #000 !important;
+}
+
+/* Larger body text for paper */
+body {
+  font-size: 1.25em;
+  margin: 0;
+  padding: 0;
+}
+
+/* Let the center content use the full page width */
+#center {
+  display: block;
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* Show the URL after each hyperlink */
+a:link::after,
+a:visited::after {
+  content: " (" attr(href) ")";
+}
+
+/* Skip in-page anchors and javascript: links */
+a[href^="#"]::after,
+a[href^="javascript:"]::after {
+  content: "";
+}
